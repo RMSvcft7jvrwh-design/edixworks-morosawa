@@ -2,7 +2,7 @@
 <html lang="ja">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1440">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="EdixWorkのポートフォリオサイトです。グラフィックデザインとWebデザインの制作実績をご紹介します。">
     <title>EdixWork | Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,6 +91,14 @@
             <span class="work-tag">ウェブデザイン</span>
           </article>
         </div>
+        <div class="works-dots" aria-label="Worksの表示位置">
+          <button class="works-dot is-active" type="button" aria-label="1枚目を表示" aria-current="true"></button>
+          <button class="works-dot" type="button" aria-label="2枚目を表示"></button>
+          <button class="works-dot" type="button" aria-label="3枚目を表示"></button>
+          <button class="works-dot" type="button" aria-label="4枚目を表示"></button>
+          <button class="works-dot" type="button" aria-label="5枚目を表示"></button>
+          <button class="works-dot" type="button" aria-label="6枚目を表示"></button>
+        </div>
         <a class="view-more-button" href="#works">View More</a>
       </section>
 
@@ -113,5 +121,32 @@
       <div class="footer-space"></div>
       <p class="copyright">©Tanaka Aoi</p>
     </footer>
+    <script>
+      const worksGrid = document.querySelector('.works-grid');
+      const workCards = [...document.querySelectorAll('.work-card')];
+      const workDots = [...document.querySelectorAll('.works-dot')];
+
+      const updateWorksDots = () => {
+        const targetPosition = worksGrid.scrollLeft + worksGrid.clientLeft + 20;
+        const currentIndex = workCards.reduce((closestIndex, card, index) => {
+          const closestCard = workCards[closestIndex];
+          return Math.abs(card.offsetLeft - targetPosition) < Math.abs(closestCard.offsetLeft - targetPosition)
+            ? index
+            : closestIndex;
+        }, 0);
+        workDots.forEach((dot, index) => {
+          const isActive = index === currentIndex;
+          dot.classList.toggle('is-active', isActive);
+          dot.toggleAttribute('aria-current', isActive);
+        });
+      };
+
+      worksGrid.addEventListener('scroll', updateWorksDots, { passive: true });
+      workDots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          worksGrid.scrollTo({ left: workCards[index].offsetLeft, behavior: 'smooth' });
+        });
+      });
+    </script>
   </body>
 </html>
