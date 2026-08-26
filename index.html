@@ -127,7 +127,7 @@
       const workDots = [...document.querySelectorAll('.works-dot')];
 
       const updateWorksDots = () => {
-        const targetPosition = worksGrid.scrollLeft + worksGrid.clientLeft + 20;
+        const targetPosition = worksGrid.scrollLeft + worksGrid.clientLeft + 16;
         const currentIndex = workCards.reduce((closestIndex, card, index) => {
           const closestCard = workCards[closestIndex];
           return Math.abs(card.offsetLeft - targetPosition) < Math.abs(closestCard.offsetLeft - targetPosition)

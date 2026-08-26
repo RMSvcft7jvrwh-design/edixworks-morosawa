@@ -298,23 +298,22 @@ img {
 }
 
 .site-footer {
-  height: 99px;
-  background: #ffffff;
+  padding: 24px 20px;
+  background: var(--footer-blue);
 }
 
 .footer-space {
-  height: 80px;
+  display: none;
 }
 
 .copyright {
-  height: 19px;
-  padding-right: 70px;
+  height: auto;
   color: #ffffff;
-  background: var(--footer-blue);
+  background: transparent;
   font-size: 14px;
   font-weight: 400;
   line-height: 19px;
-  text-align: right;
+  text-align: center;
 }
 
 .global-nav a:not(.contact-button):hover,
@@ -422,10 +421,11 @@ img {
     display: flex;
     width: 100%;
     margin-top: 42px;
-    padding: 0 20px 12px;
+    padding: 0 16px 12px;
     gap: 16px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    scroll-padding-inline: 16px;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
@@ -435,10 +435,11 @@ img {
   }
 
   .work-card {
-    flex: 0 0 calc(100vw - 40px);
-    width: calc(100vw - 40px);
+    flex: 0 0 calc(100vw - 32px);
+    width: calc(100vw - 32px);
     height: auto;
-    scroll-snap-align: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
 
   .work-image {
@@ -525,16 +526,4 @@ img {
     line-height: 23px;
   }
 
-  .site-footer {
-    height: 80px;
-  }
-
-  .footer-space {
-    height: 61px;
-  }
-
-  .copyright {
-    height: 19px;
-    padding-right: 20px;
-  }
 }
