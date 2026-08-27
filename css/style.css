@@ -1,11 +1,10 @@
 @charset "UTF-8";
 
 :root {
-  --blue: #0065a8;
-  --footer-blue: #0092f3;
-  --about-bg: #eeeeee;
-  --tag-bg: #eeeeee;
-  --text: #000000;
+  --footer-bg: linear-gradient(90deg, #070B18 0%, #17102D 55%, #081A29 100%);
+  --main-bg: radial-gradient(circle at 50% 15%, rgba(105, 84, 255, 0.14) 0%, transparent 38%), linear-gradient(180deg, #090C1A 0%, #101127 50%, #070B18 100%);
+  --tag-bg: rgba(246, 217, 139, 0.12);
+  --text: #D6D9E8;
   --glass-cta-bg: rgba(8, 18, 52, 0.68);
   --glass-cta-bg-soft: rgba(10, 23, 61, 0.34);
   --glass-cta-border: rgba(220, 249, 255, 0.7);
@@ -28,9 +27,13 @@ body {
   margin: 0;
   overflow-x: hidden;
   color: var(--text);
-  background: #ffffff;
+  background: var(--main-bg);
   font-family: "Noto Sans JP", sans-serif;
   font-weight: 500;
+}
+
+main {
+  background: var(--main-bg);
 }
 
 a {
@@ -289,22 +292,43 @@ img {
 }
 
 .section-heading h2 {
+  color: #FFF7E5;
   font-size: 48px;
   font-weight: 700;
   line-height: 58px;
 }
 
 .section-heading p {
-  color: var(--blue);
+  color: #F6D98B;
   font-size: 14px;
   font-weight: 700;
   line-height: 21px;
 }
 
 .service-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   height: 650px;
   padding-top: 150px;
-  background: #ffffff;
+  background: linear-gradient(180deg, #0A0D1D 0%, #111329 100%);
+}
+
+.service-section::before,
+.works-section::before,
+.about-section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("../assets/bg-egasumi.svg") center / 1200px 520px no-repeat;
+  content: "";
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.service-section::before {
+  background-position: 82% 22%;
+  transform: scaleX(-1);
 }
 
 .service-grid,
@@ -343,6 +367,7 @@ img {
 }
 
 .service-card h3 {
+  color: #FFF7E5;
   margin-top: 20px;
   font-size: 24px;
   font-weight: 700;
@@ -350,6 +375,7 @@ img {
 }
 
 .service-card > p {
+  color: #D6D9E8;
   margin-top: 8px;
   font-size: 16px;
   font-weight: 500;
@@ -359,9 +385,17 @@ img {
 }
 
 .works-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   height: 1303px;
   padding-top: 48px;
-  background: #ffffff;
+  background: linear-gradient(180deg, #111329 0%, #0D1023 100%);
+}
+
+.works-section::before {
+  background-position: 18% 54%;
+  opacity: 0.07;
 }
 
 .works-grid {
@@ -382,6 +416,7 @@ img {
 }
 
 .work-card h3 {
+  color: #FFF7E5;
   margin-top: 20px;
   font-size: 20px;
   font-weight: 700;
@@ -389,6 +424,7 @@ img {
 }
 
 .work-card > p {
+  color: #D6D9E8;
   margin: 8px 0 0;
   font-size: 14px;
   line-height: 21px;
@@ -430,9 +466,18 @@ img {
 }
 
 .about-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   height: 539px;
   padding-top: 81px;
-  background: var(--about-bg);
+  background: linear-gradient(180deg, #0D1023 0%, #080C1A 100%);
+}
+
+.about-section::before {
+  background-position: 84% 72%;
+  transform: scaleX(-1);
+  opacity: 0.08;
 }
 
 .about-profile {
@@ -445,9 +490,8 @@ img {
 
 .profile-image {
   width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 .profile-copy {
@@ -456,6 +500,7 @@ img {
 }
 
 .profile-copy h3 {
+  color: #FFF7E5;
   margin-left: 12px;
   font-size: 32px;
   font-weight: 500;
@@ -463,6 +508,7 @@ img {
 }
 
 .profile-copy p {
+  color: #D6D9E8;
   margin-top: 20px;
   font-size: 16px;
   font-weight: 500;
@@ -471,7 +517,9 @@ img {
 
 .site-footer {
   padding: 24px 20px;
-  background: var(--footer-blue);
+  border-top: 1px solid rgba(246, 217, 139, 0.55);
+  background: var(--footer-bg);
+  box-shadow: 0 -4px 16px rgba(102, 84, 255, 0.16);
 }
 
 .footer-space {
@@ -480,7 +528,7 @@ img {
 
 .copyright {
   height: auto;
-  color: #ffffff;
+  color: #F6D98B;
   background: transparent;
   font-size: 14px;
   font-weight: 400;
@@ -506,6 +554,13 @@ img {
 }
 
 @media (max-width: 767px) {
+  .service-section::before,
+  .works-section::before,
+  .about-section::before {
+    background-position: left top;
+    opacity: 0.045;
+  }
+
   .site-header {
     top: 20px;
     left: 16px;
@@ -731,7 +786,6 @@ img {
   .profile-image {
     width: min(200px, 60vw);
     height: auto;
-    aspect-ratio: 1;
   }
 
   .profile-copy {
