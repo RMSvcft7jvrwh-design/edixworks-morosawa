@@ -102,7 +102,7 @@ img {
   overflow: hidden;
   width: 100%;
   min-height: 100vh;
-  background: url("../assets/tukimitop.png") center center / cover no-repeat;
+  background: url("../assets/tukimitop.webp") center center / cover no-repeat;
 }
 
 .hero::before {
@@ -313,6 +313,139 @@ img {
 .service-section::before {
   background-position: 82% 22%;
   transform: scaleX(-1);
+}
+
+.motion-ready .service-section::before,
+.motion-ready .works-section::before,
+.motion-ready .about-section::before {
+  opacity: 0;
+  transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion-ready .service-section::before {
+  transform: translateX(24px) scaleX(-1);
+}
+
+.motion-ready .works-section::before {
+  transform: translateX(-24px);
+}
+
+.motion-ready .about-section::before {
+  transform: translateX(24px) scaleX(-1);
+}
+
+.motion-ready .service-section.is-visible::before,
+.motion-ready .works-section.is-visible::before,
+.motion-ready .about-section.is-visible::before {
+  opacity: 0.08;
+  transform: translateX(0) scaleX(1);
+}
+
+.motion-ready .service-section.is-visible::before,
+.motion-ready .about-section.is-visible::before {
+  transform: translateX(0) scaleX(-1);
+}
+
+.motion-ready .service-section .section-heading,
+.motion-ready .service-card,
+.motion-ready .works-section .section-heading,
+.motion-ready .work-card,
+.motion-ready .about-section .section-heading,
+.motion-ready .about-profile {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion-ready .service-section.is-visible .section-heading,
+.motion-ready .service-section.is-visible .service-card,
+.motion-ready .works-section.is-visible .section-heading,
+.motion-ready .works-section.is-visible .work-card,
+.motion-ready .about-section.is-visible .section-heading,
+.motion-ready .about-section.is-visible .about-profile {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.motion-ready .service-section.is-visible .service-card:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.motion-ready .service-section.is-visible .service-card:nth-child(3) {
+  transition-delay: 0.24s;
+}
+
+.motion-ready .service-section.is-visible .service-icon img {
+  filter: drop-shadow(0 0 14px rgba(246, 217, 139, 0.18));
+}
+
+.motion-ready .works-section.is-visible .work-card:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.motion-ready .works-section.is-visible .work-card:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.motion-ready .works-section.is-visible .work-card:nth-child(4) {
+  transition-delay: 0.3s;
+}
+
+.motion-ready .works-section.is-visible .work-card:nth-child(5) {
+  transition-delay: 0.4s;
+}
+
+.motion-ready .works-section.is-visible .work-card:nth-child(6) {
+  transition-delay: 0.5s;
+}
+
+.motion-ready .works-section.is-visible::before {
+  opacity: 0.07;
+}
+
+@media (max-width: 767px) {
+  .motion-ready .service-section::before,
+  .motion-ready .works-section::before,
+  .motion-ready .about-section::before {
+    transform: translateX(10px) scaleX(1);
+  }
+
+  .motion-ready .service-section::before,
+  .motion-ready .about-section::before {
+    transform: translateX(10px) scaleX(-1);
+  }
+
+  .motion-ready .works-section::before {
+    transform: translateX(-10px);
+  }
+
+  .motion-ready .service-section.is-visible::before,
+  .motion-ready .works-section.is-visible::before,
+  .motion-ready .about-section.is-visible::before {
+    opacity: 0.04;
+    transform: translateX(0) scaleX(1);
+  }
+
+  .motion-ready .service-section.is-visible::before,
+  .motion-ready .about-section.is-visible::before {
+    transform: translateX(0) scaleX(-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .service-section::before,
+  .motion-ready .works-section::before,
+  .motion-ready .about-section::before,
+  .motion-ready .service-section .section-heading,
+  .motion-ready .service-card,
+  .motion-ready .works-section .section-heading,
+  .motion-ready .work-card,
+  .motion-ready .about-section .section-heading,
+  .motion-ready .about-profile {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .service-grid,
